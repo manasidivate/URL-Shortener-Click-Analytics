@@ -105,7 +105,7 @@ This measures local performance; it does not guarantee the same latency under pr
 
 ## 🚀 Deployment
 
-The application is deployed on **Render** using the configuration in `render.yaml`.
+The application was previously deployed on Render using the configuration in render.yaml. The hosted deployment is currently inactive.
 
 - **Gunicorn** serves the Flask application.
 - **Supervisor** manages Gunicorn and the RQ worker as separate processes within the web service.
