@@ -2,7 +2,6 @@
 
 A backend-focused URL shortener built with **Flask, PostgreSQL, Redis, and Redis Queue (RQ)**. It combines cached redirects with asynchronous click-event processing and per-link analytics, with optional custom aliases, expiration, and link deactivation.
 
-**Live demo:** [url-shortener-click-analytics.onrender.com](https://url-shortener-click-analytics.onrender.com/)  
 **Source code:** [GitHub repository](https://github.com/manasidivate/URL-Shortener-Click-Analytics)
 
 ## ✨ Features
