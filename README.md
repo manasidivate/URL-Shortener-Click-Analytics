@@ -2,6 +2,7 @@
 
 A backend-focused URL shortener built with **Flask, PostgreSQL, Redis, and Redis Queue (RQ)**. It combines cached redirects with asynchronous click-event processing and per-link analytics, with optional custom aliases, expiration, and link deactivation.
 
+**Live demo:** [url-shortener-click-analytics.onrender.com](https://url-shortener-click-analytics.onrender.com/)
 **Source code:** [GitHub repository](https://github.com/manasidivate/URL-Shortener-Click-Analytics)
 
 ## ✨ Features
@@ -105,7 +106,7 @@ This measures local performance; it does not guarantee the same latency under pr
 
 ## 🚀 Deployment
 
-The application was previously deployed on Render using the configuration in render.yaml. The hosted deployment is currently inactive.
+The application is deployed on Render using the configuration in `render.yaml`.
 
 - **Gunicorn** serves the Flask application.
 - **Supervisor** manages Gunicorn and the RQ worker as separate processes within the web service.
