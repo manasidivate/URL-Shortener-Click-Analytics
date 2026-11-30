@@ -109,12 +109,12 @@ The application was previously deployed on Render using the configuration in ren
 
 - **Gunicorn** serves the Flask application.
 - **Supervisor** manages Gunicorn and the RQ worker as separate processes within the web service.
-- **Render PostgreSQL** stores URL and click-event records.
+- **Neon PostgreSQL** stores URL and click-event records. Configure its connection string as `DATABASE_URL` in Render.
 - **Render Key Value (Redis)** supports caching and the RQ queue.
 - The GeoLite2 Country database is downloaded during the build using MaxMind credentials; the database file is not committed to the repository.
 - Runtime configuration is supplied through environment variables.
 
-The application currently uses free-tier services, which have resource and lifecycle limitations. Service restarts or Redis data loss may interrupt queued background work. High availability and stronger recovery guarantees are planned future improvements.
+The application can use free-tier services, which have resource and lifecycle limitations. Render's free web service spins down after inactivity, and Neon Free scales its database to zero when idle. Service restarts or Redis data loss may interrupt queued background work. High availability and stronger recovery guarantees are planned future improvements.
 
 ## ⚙️ Configuration
 
@@ -128,6 +128,8 @@ GEOLITE2_DATABASE_PATH=data/GeoLite2-Country.mmdb
 ```
 
 For IP-derived country analytics, obtain the GeoLite2 Country database and place it at the configured path. For deployment, set `MAXMIND_ACCOUNT_ID` and `MAXMIND_LICENSE_KEY` in the hosting environment so the build script can download the database.
+
+For the Render deployment, create a Neon PostgreSQL database and set `DATABASE_URL` in the Render service's environment to Neon's pooled connection string. The Render blueprint leaves this value for you to configure because Neon is an external database provider.
 
 Never commit real credentials, `.env` files, or the GeoLite2 database to version control.
 
